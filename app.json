@@ -1,25 +1,83 @@
 {
   "expo": {
-    "name": "drop",
+    "name": "Drop",
     "slug": "drop",
     "version": "1.0.0",
+    "scheme": "drop",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "online.shopdrop.app",
+      "associatedDomains": [
+        "applinks:www.shopdrop.online",
+        "applinks:shopdrop.online"
+      ],
+      "infoPlist": {
+        "NSCameraUsageDescription": "Scan supplement tub barcodes in-store to compare online prices on Drop."
+      }
     },
     "android": {
+      "package": "online.shopdrop.app",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#FFFFFF",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
+      "permissions": [
+        "android.permission.CAMERA"
+      ],
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "data": [
+            {
+              "scheme": "https",
+              "host": "www.shopdrop.online"
+            },
+            {
+              "scheme": "https",
+              "host": "shopdrop.online"
+            }
+          ],
+          "category": [
+            "BROWSABLE",
+            "DEFAULT"
+          ]
+        },
+        {
+          "action": "SEND",
+          "data": [
+            {
+              "mimeType": "text/plain"
+            }
+          ],
+          "category": [
+            "DEFAULT"
+          ]
+        }
+      ],
       "predictiveBackGestureEnabled": false
     },
     "web": {
       "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      "expo-image",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow Drop to use your camera to scan supplement barcodes in-store."
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
     }
   }
 }
